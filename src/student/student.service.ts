@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Param } from '@nestjs/common';
+import { isDeleteExpression } from 'typescript';
 
 @Injectable()
 export class StudentService {
@@ -41,6 +42,25 @@ export class StudentService {
 
         return newStudent;
     }
-}
 
+    updateStudent(id: number, updatedData: any) {
+        const student = this.students.find(student => student.id === id);
+         
+        if (student) {
+            Object.assign(student, updatedData);
+        }
+
+        return student;
+    }
+
+    deleteStudent(id: number) {
+        const studentIndex = this.students.findIndex(student => student.id);
+
+        if (studentIndex === -1) {
+            return null;
+        }
+
+        return this.students.splice(studentIndex, 1);
+    }
+}
  
