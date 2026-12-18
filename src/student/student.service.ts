@@ -1,4 +1,4 @@
-import { Injectable, Param } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { isDeleteExpression } from 'typescript';
 
 @Injectable()
@@ -29,7 +29,13 @@ export class StudentService {
     }
 
     getStudentById(id: number) {
-        return this.students.find(student => student.id === id);
+        const student = this.students.find(student => student.id === id);
+
+        if(!student) {
+            throw new NotFoundException('Student Not Found');
+        }
+
+        return student;
     }
 
     createStudent(student: any) {
